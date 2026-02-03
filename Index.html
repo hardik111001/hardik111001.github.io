@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Just One Question ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff4e50, #f9d423);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: white;
+      margin-bottom: 40px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 150px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    #yesBtn {
+      background-color: #00c853;
+      color: white;
+      margin-right: 20px;
+    }
+
+    #noBtn {
+      background-color: #d50000;
+      color: white;
+      position: absolute;
+    }
+
+    /* YES PAGE */
+    .yes-page {
+      display: none;
+      height: 100vh;
+      width: 100vw;
+      background-image: url("https://images.unsplash.com/photo-1517841905240-472988babdf9");
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+      padding: 30px;
+      color: white;
+    }
+
+    .yes-page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(180, 0, 0, 0.6);
+    }
+
+    .yes-content {
+      position: relative;
+      z-index: 1;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .yes-content h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .yes-content img {
+      width: 220px;
+      max-width: 80%;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .yes-content p {
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- QUESTION PAGE -->
+  <div class="container" id="questionPage">
+    <h1>Will you marry me? 💍❤️</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 😍</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <!-- YES PAGE -->
+  <div class="yes-page" id="yesPage">
+    <div class="yes-content">
+      <h2>Best choice ever! 💃❤️💍😍</h2>
+
+      <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Dancing GIF">
+
+      <p>
+        I love you soooo much 💖💖💖  
+        Forever starts now 😘💍❤️
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const questionPage = document.getElementById("questionPage");
+    const yesPage = document.getElementById("yesPage");
+
+    // Move NO button randomly
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("click", moveNo);
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // YES button action
+    yesBtn.addEventListener("click", () => {
+      questionPage.style.display = "none";
+      yesPage.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
